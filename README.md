@@ -76,8 +76,10 @@ project root.
 `SKILL.md` is YAML frontmatter followed by plain Markdown steps. The frontmatter is Claude
 Code's skill format (`name`, `description`, `user-invocable`, `allowed-tools`). The quick
 handoff steps are generic: write a document, compose a message, show it to the user.
-The detailed handoff relies on Claude Code's session JSONL files, so it is Claude Code
-specific.
+The detailed handoff's transcript steps are written for Claude Code's session JSONL files.
+In another harness, the skill tells the agent to model the same approach on
+`make_transcript.py`: find that harness's session log, copy it, and write an equivalent
+converter to a readable transcript. If there's no reachable log, the handoff says so.
 
 For another agent, reuse the body through that agent's mechanism:
 

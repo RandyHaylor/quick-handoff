@@ -54,6 +54,14 @@ Use this instead of the quick handoff when the user asks for a "detailed handoff
 
    Copy `make_transcript.py` into the handoff folder too, so the folder stands alone.
 
+   **Other harnesses (not Claude Code):** steps 2 and 3 above are written for Claude Code's
+   session JSONL. In any other harness, model the same approach on `make_transcript.py` and
+   attempt to replicate it: find where that harness stores the session's log or history,
+   copy it into the folder, and write an equivalent script that turns it into a readable
+   `transcript.md` (user messages, assistant text, tool calls and results, long items cut
+   short). Put that script in the folder too. If the harness keeps no session log you can
+   reach, say so in `handoff.md` and continue with step 4.
+
 4. **Write `handoff.md`** in the folder: a detailed summary the next agent reads first.
    Verify each current-state fact with a tool call before writing it; mark anything
    unverified as such. Cover:
