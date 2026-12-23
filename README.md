@@ -71,6 +71,25 @@ Restart your session. Invoke it with `/quick-handoff`, or ask for a detailed han
 For a single project instead of globally, clone into `.claude/skills/quick-handoff/` in the
 project root.
 
+### Optional: `/detailed-handoff` command
+
+To get a separate `/detailed-handoff` command, run:
+
+```
+python3 ~/.claude/skills/quick-handoff/detailed_handoff_skill.py install
+```
+
+This creates a `detailed-handoff` folder next to `quick-handoff`, holding a `SKILL.md` that
+tells the agent to follow quick-handoff's detailed handoff instructions. It writes a plain
+file, not a symlink, so it works on any platform (use `python` instead of `python3` on
+Windows if needed). Restart your session to pick it up.
+
+To remove it:
+
+```
+python3 ~/.claude/skills/quick-handoff/detailed_handoff_skill.py uninstall
+```
+
 ### Other agents
 
 `SKILL.md` is YAML frontmatter followed by plain Markdown steps. The frontmatter is Claude
